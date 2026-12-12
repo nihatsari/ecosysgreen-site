@@ -1,0 +1,46 @@
+{
+ "slug": "skdm-2027-ihracatcilar-icin-rehber",
+ "date": "2026-12-09",
+ "category": "SKDM / Karbon",
+ "image": "liman",
+ "imageAlt": "Konteyner limanı",
+ "title": "SKDM 2027: AB'ye ihracat yapan şirketler neye hazırlanmalı?",
+ "description": "Sınırda Karbon Düzenleme Mekanizması'nda mali dönem başladı. 2027'deki kritik tarihler, varsayılan değer riski ve Türk ihracatçının yapması gerekenler.",
+ "keywords": [
+  "SKDM",
+  "CBAM",
+  "sınırda karbon düzenleme mekanizması",
+  "gömülü emisyon",
+  "AB ihracat",
+  "karbon maliyeti"
+ ],
+ "body": "<p>AB Sınırda Karbon Düzenleme Mekanizması (SKDM, İngilizce adıyla CBAM) 1 Ocak 2026 itibarıyla geçiş döneminden mali yükümlülük dönemine geçti. Artık demir-çelik, çimento, alüminyum, gübre, elektrik ve hidrojen ürünlerinin AB'ye ithalatında, ürünün içerdiği karbon için sertifika satın alınması gerekiyor. Bu yazıda 2027'de sizi nelerin beklediğini ve ihracatçı olarak neler yapmanız gerektiğini özetliyoruz.</p>\n<h2>2027'deki kritik tarihler</h2>\n<ul><li><strong>1 Şubat 2027:</strong> 2026 ithalatı için SKDM sertifikalarının satışı başlıyor.</li>\n<li><strong>30 Eylül 2027:</strong> 2026 yılı ithalatı için ilk yıllık SKDM beyanının son günü.</li></ul>\n<p>Beyan ve sertifika yükümlülüğü AB'deki yetkili beyan sahibine (ithalatçıya) ait. Ancak ithalatçı, gömülü emisyon verisini sizden, yani üreticiden isteyecek.</p>\n<h2>Kimler etkileniyor?</h2>\n<p>AB'de yılda 50 tonun altında demir-çelik, alüminyum, gübre ve çimento ithal eden ithalatçılar yükümlülükten muaf tutuldu. Bu muafiyet küçük gönderileri rahatlatsa da düzenli ihracat yapan Türk üreticilerin büyük çoğunluğunun alıcıları kapsam içinde kalıyor. Elektrik ve hidrojen için böyle bir eşik yok.</p>\n<p>Doğrudan ihracat yapmasanız bile, ihracatçıya girdi sağlayan bir tedarikçiyseniz veri talepleriyle karşılaşmanız muhtemel.</p>\n<h2>Varsayılan değer riski</h2>\n<p>Doğrulanmış emisyon verisi sunamayan bir üretici için AB'deki alıcı, Avrupa Komisyonu'nun yayımladığı varsayılan değerleri kullanır. Varsayılan değerler ülke ortalamasına ek bir güvenlik payı eklenerek belirlenir ve çoğu zaman verimli bir tesisin gerçek emisyonundan yüksektir. Örneğin varsayılan değer kullanıldığında Türk yarı mamul çeliğinde 2026 SKDM maliyetinin ton başına yaklaşık 99,70 € olacağı hesaplanıyor.</p>\n<blockquote>Pratik sonuç: verisi olmayan ihracatçı, rakibine göre daha yüksek karbon maliyetiyle fiyat pazarlığına oturur.</blockquote>\n<h2>Şimdi ne yapmalısınız?</h2>\n<ol><li><strong>Kapsamı netleştirin:</strong> Hangi ürünleriniz, hangi CN kodlarıyla kapsamda ve hangi müşterilerinize gidiyor?</li>\n<li><strong>Tesis ve ürün bazında emisyonu hesaplayın:</strong> Doğrudan ve dolaylı emisyonları AB metodolojisine uygun olarak hesaplayın.</li>\n<li><strong>Maliyet projeksiyonu çıkarın:</strong> Varsayılan değer ile kendi veriniz arasındaki farkı ürün ve yıl bazında görün.</li>\n<li><strong>Müşterilerinizle iletişim kurun:</strong> Alıcılarınıza standart bir şablonla veri sunun.</li>\n<li><strong>Doğrulamaya hazırlanın:</strong> Veri kaynaklarınızı, ölçüm ve kanıtlarınızı bağımsız doğrulamaya uygun hâle getirin.</li>\n<li><strong>Azaltım projelerini finansmana bağlayın:</strong> Enerji verimliliği ve yenilenebilir enerji yatırımları hem SKDM maliyetini düşürür hem de yeşil kredi ve teşviklere konu olabilir.</li></ol>\n<h2>Türkiye'deki düzenlemelerle bağlantısı</h2>\n<p>SKDM tek başına değil. 27 Ağustos 2026'da yürürlüğe giren Türkiye Emisyon Ticaret Sistemi yönetmeliği, yıllık 50 bin ton CO₂e üzerindeki tesislere izleme, raporlama ve tahsisat teslimi yükümlülüğü getiriyor. Türkiye'de ödenen karbon fiyatının ileride SKDM yükümlülüğünden düşülebilmesi de gündemde. Bu nedenle emisyon verisini bir kez doğru toplamak, birden fazla yükümlülüğe aynı anda hazırlanmak demek.</p>\n<p>SKDM hazırlığı için <a href=\"/skdm-cbam/\">SKDM danışmanlığı sayfamıza</a> göz atabilir veya <a href=\"/iletisim/\">ücretsiz ön değerlendirme</a> talep edebilirsiniz.</p>",
+ "faq": [
+  {
+   "q": "SKDM beyanını kim yapar?",
+   "a": "Beyanı ve sertifika teslimini AB'deki yetkili beyan sahibi, yani ithalatçı yapar. Türk ihracatçı ise gömülü emisyon verisini ithalatçıya sağlar."
+  },
+  {
+   "q": "Emisyon verisi vermezsek ne olur?",
+   "a": "İthalatçı Avrupa Komisyonu'nun varsayılan değerlerini kullanır. Bu değerler genellikle gerçek emisyondan yüksektir ve ek maliyet fiyat pazarlığında size yansır."
+  },
+  {
+   "q": "İlk SKDM beyanı ne zaman?",
+   "a": "2026 yılı ithalatı için ilk yıllık beyanın son günü 30 Eylül 2027'dir. Sertifika satışı 1 Şubat 2027'de başlar."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Avrupa Komisyonu – Carbon Border Adjustment Mechanism",
+   "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en"
+  },
+  {
+   "title": "Herbert Smith Freehills Kramer – Operationalisation and simplification of the EU CBAM",
+   "url": "https://www.hsfkramer.com/ru/notes/energy/2026-posts/operationalisation-and-simplification-of-the-eu-cbam"
+  },
+  {
+   "title": "EPA Ireland – CBAM Certificates",
+   "url": "https://www.epa.ie/our-services/licensing/climate-change/eu-carbon-border-adjustment-mechanism/cbam-certificates/"
+  }
+ ]
+}

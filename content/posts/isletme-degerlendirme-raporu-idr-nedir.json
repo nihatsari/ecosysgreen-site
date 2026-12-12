@@ -1,0 +1,45 @@
+{
+ "slug": "isletme-degerlendirme-raporu-idr-nedir",
+ "date": "2026-12-11",
+ "category": "Hibe ve destekler",
+ "image": "belge-inceleme",
+ "imageAlt": "Rapor belgelerini inceleyen kişiler",
+ "title": "İşletme Değerlendirme Raporu (İDR) nedir, nasıl alınır?",
+ "description": "KOSGEB'in İşletme Değerlendirme Raporu işletmenizin finansal röntgenini çeker. Neleri içerir, kimler alabilir, destek başvurularında neden önemli?",
+ "keywords": [
+  "İşletme Değerlendirme Raporu",
+  "İDR nedir",
+  "KOSGEB İDR",
+  "İDR nasıl alınır",
+  "e-Devlet KOSGEB"
+ ],
+ "body": "<p>KOSGEB desteklerine veya yeşil dönüşüm finansmanına başvurmak isteyen işletmelerin sıkça duyduğu belgelerden biri İşletme Değerlendirme Raporu, kısaca İDR. Bu yazıda İDR'nin ne olduğunu, neleri içerdiğini ve başvurularda neden önemli olduğunu anlatıyoruz.</p>\n<h2>İDR nedir?</h2>\n<p>İDR, KOSGEB'in veri tabanına kayıtlı KOBİ'ler için kamu kurumlarındaki verilerden derleyerek hazırladığı bir rapordur. İşletmenin sektöründeki yerini, finansal tablolarını, genel gidişatını ve kaynaklarını gösterir; Türkiye geneli ve bölge (İBBS Düzey 1) bazında sektör karşılaştırması yapar.</p>\n<h2>Raporda neler var?</h2>\n<ul><li>Geçmiş <strong>5 yıllık</strong> dönemi kapsar.</li>\n<li>Analizlerde toplam <strong>50 değişken</strong> kullanılır.</li>\n<li>Ana başlıklar: işletme künye bilgileri, genel sıralama, insan kaynakları, Ar-Ge/yenilik/markalaşma, verimlilik, ihracat ve finansman.</li>\n<li>Alt başlık sayısı defter tutma yöntemine göre değişir: bilanço usulünde 44, işletme hesabı usulünde 26.</li>\n<li>Rapor, doğrulama kodu ve karekod ile doğrulanabilir.</li></ul>\n<h2>Kimler alabilir?</h2>\n<p>İDR'yi yalnızca KOSGEB veri tabanına kayıtlı KOBİ'ler alabilir. Henüz kaydınız yoksa önce KOSGEB'e KOBİ beyannamesi vererek kayıt olmanız gerekir.</p>\n<h2>Nasıl alınır?</h2>\n<p>İDR, e-Devlet Kapısı'ndaki KOSGEB hizmetleri ve KOSGEB'in e-hizmetler sistemi üzerinden talep edilir. Rapor kamu verilerinden üretildiği için işletmenin ayrıca belge yüklemesi gerekmez; ancak verilerin güncel olması için beyannamelerin ve kayıtların zamanında yapılmış olması önemlidir.</p>\n<h2>Neden önemli?</h2>\n<p>Destek veren kurumlar ve finansman kuruluşları, başvuru yapan işletmenin büyüklüğünü, finansal sağlığını ve büyüme eğilimini hızla görmek ister. İDR bu tabloyu tek bir doğrulanabilir belgede sunar. Bazı KOSGEB programlarında başvuru değerlendirmesi doğrudan bu rapordaki göstergelerle yapılır.</p>\n<blockquote>İpucu: Ön başvurunuzda İDR'nizi yüklerseniz uzmanımız hangi programlarda güçlü, hangilerinde zayıf olduğunuzu çok daha hızlı görebilir.</blockquote>\n<p>İDR'niz hazır değilse de <a href=\"https://basvuru.ecosysgreen.org\">ön başvurunuzu</a> yapabilirsiniz; raporu daha sonra başvuru numaranızla ekleyebilirsiniz.</p>",
+ "faq": [
+  {
+   "q": "İDR'yi kimler alabilir?",
+   "a": "KOSGEB veri tabanına kayıtlı KOBİ'ler alabilir. Kayıt için önce KOBİ beyannamesi verilmesi gerekir."
+  },
+  {
+   "q": "İDR kaç yıllık veriyi kapsar?",
+   "a": "Rapor geçmiş 5 yıllık dönemi kapsar ve 50 değişken üzerinden analiz yapar."
+  },
+  {
+   "q": "İDR'nin doğruluğu nasıl kontrol edilir?",
+   "a": "Rapor üzerindeki doğrulama kodu ve karekod ile doğrulanabilir."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Milliyet Uzmanpara – KOSGEB işletmelerin 'finansal röntgenini' çekiyor",
+   "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/kosgeb-isletmelerin-finansal-rontgenini-cekiyor-6565948"
+  },
+  {
+   "title": "e-Devlet – KOSGEB hizmetleri",
+   "url": "https://turkiye.gov.tr/kucuk-ve-orta-olcekli-isletmeleri-gelistirme-ve-destekleme-idaresi-baskanligi-kosgeb"
+  },
+  {
+   "title": "KOSGEB – Örnek İDR (2021–2025)",
+   "url": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/%C3%96RNEK_%C4%B0DR_2021-2025_TR.pdf"
+  }
+ ]
+}

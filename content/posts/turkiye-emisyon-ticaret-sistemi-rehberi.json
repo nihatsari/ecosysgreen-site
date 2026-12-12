@@ -1,0 +1,46 @@
+{
+ "slug": "turkiye-emisyon-ticaret-sistemi-rehberi",
+ "date": "2026-12-12",
+ "category": "SKDM / Karbon",
+ "image": "celik-fabrika",
+ "imageAlt": "Çelik fabrikasında üretim",
+ "title": "Türkiye Emisyon Ticaret Sistemi (TR ETS): Kimleri kapsıyor, ne getiriyor?",
+ "description": "27 Ağustos 2026'da yürürlüğe giren ETS yönetmeliğinin özeti: 50 bin ton eşiği, emisyon izni, tahsisat, teslim tarihi, cezalar ve işletmelerin yapması gerekenler.",
+ "keywords": [
+  "Türkiye Emisyon Ticaret Sistemi",
+  "TR ETS",
+  "ETS yönetmeliği",
+  "karbon piyasası",
+  "emisyon izni",
+  "tahsisat"
+ ],
+ "body": "<p>Türkiye Emisyon Ticaret Sistemi (TR ETS) yönetmeliği 27 Ağustos 2026'da Resmi Gazete'de yayımlanarak yürürlüğe girdi. Böylece karbonun Türkiye'de de bir fiyatı olacak. Bu yazıda yönetmeliğin işletmeler için ne anlama geldiğini özetliyoruz.</p>\n<h2>Kimler kapsamda?</h2>\n<p>Yıllık emisyonu <strong>50 bin ton CO₂ eşdeğerinin</strong> üzerinde olan tesisler ETS kapsamına giriyor. Okul, üniversite, hastane ve savunma sanayi tesisleri ETS'den muaf tutuldu; ancak bu tesislerin izleme, raporlama ve doğrulama yükümlülükleri devam ediyor.</p>\n<h2>Pilot dönem ve geçiş süresi</h2>\n<ul><li>Sistem önce pilot uygulamayla başlıyor; kapsamı ve süresi Karbon Piyasası Kurulu tarafından belirleniyor.</li>\n<li>Pilot dönemdeki işletmeler ilk izleme metodolojisi planlarını iki ay içinde sunmak zorunda.</li>\n<li>Sisteme girecek işletmeler için 3 yıllık geçiş süresi öngörülüyor; Kurul bunu 2 yıla kadar uzatabiliyor.</li></ul>\n<h2>Emisyon izni</h2>\n<p>Kapsamdaki tesislerin İklim Değişikliği Başkanlığı'ndan <strong>5 yıl geçerli</strong> sera gazı emisyon izni alması zorunlu. Yenileme başvurusu, iznin bitiminden en az 6 ay önce yapılmalı.</p>\n<h2>Tahsisat ve piyasa</h2>\n<p>Toplam emisyon için bir üst sınır belirlenecek. Tahsisatların bir kısmı üretim seviyesi ve emisyon yoğunluğuna göre ücretsiz dağıtılacak, kalanı birincil piyasada ihaleyle satılacak. Piyasanın işletmecisi EPİAŞ; ikincil piyasada sürekli ticaret yapılabilecek. Fiyat istikrarı için bir piyasa istikrar rezervi kurulacak.</p>\n<p>İşletmeler, doğrulanmış emisyonlarına karşılık gelen tahsisatları <strong>takip eden yılın kasım ayının son iş gününe kadar</strong> teslim edecek.</p>\n<h2>Cezalar</h2>\n<table><thead><tr><th>İhlal</th><th>İdari para cezası</th></tr></thead><tbody>\n<tr><td>Doğrulanmış emisyon raporunu süresinde sunmamak</td><td>627.450 TL – 6.274.500 TL (ETS tesislerinde iki katı)</td></tr>\n<tr><td>İzinsiz, süresi bitmiş veya iptal edilmiş izinle faaliyet</td><td>1.254.900 TL – 12.549.000 TL</td></tr></tbody></table>\n<h2>Şimdi ne yapmalı?</h2>\n<ol><li>Tesisinizin yıllık emisyonunu hesaplayın ve eşiğe yakınlığınızı görün.</li>\n<li>Kapsamdaysanız izleme metodolojisi planınızı hazırlayın.</li>\n<li>Emisyon izni başvurusunun takvimini çıkarın.</li>\n<li>Azaltım fırsatlarını ve tahsisat maliyetini birlikte değerlendirin.</li>\n<li>Aynı veri altyapısını SKDM ve TSRS raporlamasında da kullanacak şekilde kurun.</li></ol>\n<p>Sera gazı envanteri ve ETS uyumu için <a href=\"/sera-gazi-envanteri/\">hizmet sayfamıza</a> göz atabilirsiniz.</p>",
+ "faq": [
+  {
+   "q": "TR ETS kimleri kapsıyor?",
+   "a": "Yıllık emisyonu 50 bin ton CO₂ eşdeğerinin üzerinde olan tesisleri kapsıyor. Okul, üniversite, hastane ve savunma sanayi tesisleri muaf, ancak izleme ve raporlama yükümlülükleri sürüyor."
+  },
+  {
+   "q": "Emisyon izni ne kadar süre geçerli?",
+   "a": "Sera gazı emisyon izni 5 yıl geçerlidir; yenileme başvurusu süre bitiminden en az 6 ay önce yapılmalıdır."
+  },
+  {
+   "q": "Tahsisatlar ne zaman teslim edilir?",
+   "a": "Doğrulanmış emisyonlara karşılık gelen tahsisatlar takip eden yılın kasım ayının son iş gününe kadar teslim edilir."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Resmi Gazete – 27 Ağustos 2026",
+   "url": "https://resmigazete.gov.tr/eskiler/2026/08/20260827-7.htm"
+  },
+  {
+   "title": "CNBC-e – Emisyon Ticaret Sistemi yürürlükte: Karbon piyasasının kuralları belli oldu",
+   "url": "https://www.cnbce.com/haberler/ets-yonetmeligi-yayimlandi-iste-karbon-piyasasinin-yeni-kurallari-h35893"
+  },
+  {
+   "title": "ICAP – Türkiye unveils regulation for its national emissions trading system",
+   "url": "https://icapcarbonaction.com/en/news/turkiye-unveils-regulation-its-national-emissions-trading-system"
+  }
+ ]
+}
