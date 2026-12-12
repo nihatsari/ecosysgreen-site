@@ -2,7 +2,7 @@
 export function buildPages(H, posts) {
   const { pic, esc, SITE } = H;
   const A = SITE.applyUrl;
-  const apply = (t = 'Ücretsiz ön başvuru') => `<a class="btn btn-lime" href="${A}">${t}</a>`;
+  const apply = (t = 'Ücretsiz destek sorgula') => `<a class="btn btn-lime" href="${A}">${t}</a>`;
   const talk = (t = 'Görüşme talep et') => `<a class="btn btn-line" href="/iletisim/">${t}</a>`;
   const card = (href, img, alt, tag, h, p, more = 'Detaylı bilgi →') =>
     `<a class="card" href="${href}">${pic(img, alt, { sizes: '(max-width: 700px) 100vw, 33vw' })}<div class="in">${tag ? `<span class="tag">${tag}</span>` : ''}<h3>${h}</h3><p>${p}</p><span class="more">${more}</span></div></a>`;
@@ -33,7 +33,7 @@ export function buildPages(H, posts) {
 
   // ================================================================ ANA SAYFA
   const homeFaq = [
-    ['Ön başvuru ücretli mi?', 'Hayır. Ön başvuru ve uzmanımızın ilk değerlendirmesi ücretsizdir. Başvuru sonrasında size hangi hibe, teşvik ve kredilere uygun olabileceğinizi e-postayla bildiririz; danışmanlık hizmeti almak isteyip istemediğinize siz karar verirsiniz.'],
+    ['Destek sorgulama ücretli mi?', 'Hayır. Sorgulama ve uzmanımızın değerlendirmesi ücretsizdir; bu bir hibe veya kredi başvurusu değildir. Size hangi hibe, teşvik ve kredilere uygun olabileceğinizi e-postayla bildiririz. Başvuruyu kendiniz yapabilirsiniz; “uğraşmak istemiyorum, siz yapın” derseniz dosya hazırlığını ve başvuruyu ücretli danışmanlık hizmetimizle biz üstleniriz.'],
     ['Hangi işletmeler başvurabilir?', 'Esnaf ve şahıs işletmelerinden imalatçı KOBİ\'lere, ihracatçı sanayi şirketlerine kadar her ölçekte işletme başvurabilir. Belediyeler için ayrı bir programımız vardır.'],
     ['Hibe veya kredi almayı garanti ediyor musunuz?', 'Hayır. Destek kararlarını ilgili kurumlar verir. Biz uygunluğunuzu değerlendirir, eksiklerinizi gösterir ve dosyanızı güçlendirerek başvuru şansınızı artırırız.'],
     ['Başvuru için hangi belgeler gerekiyor?', 'Vergi levhası, KOSGEB İşletme Değerlendirme Raporu (İDR), kapasite raporu, varsa sertifikalarınız ve finansman ihtiyacınızı anlatan kısa bilgiler yeterlidir. Eksik belgelerinizi daha sonra da yükleyebilirsiniz.'],
@@ -45,12 +45,12 @@ export function buildPages(H, posts) {
     body: `${H.hero({ img: 'hero-gunes-fabrika', alt: 'Çatısında güneş panelleri bulunan fabrika', kicker: 'Yeşil dönüşüm ve yeşil finansman danışmanlığı',
       h1: 'Yeşil dönüşümünüzü finanse edilebilir bir projeye çevirelim',
       lead: 'KOBİ ve esnafa hibe, teşvik ve kredi başvurusunda; sanayi şirketlerine ve belediyelere SKDM, karbon ve iklim finansmanı hazırlığında yol gösteriyoruz.',
-      btns: apply('Ücretsiz ön başvuru yap') + `<a class="btn btn-line" href="/hizmetler/">Hizmetlerimizi inceleyin</a>` })}
+      btns: apply('Hangi desteğe uygunum? Ücretsiz sorgula') + `<a class="btn btn-line" href="/hizmetler/">Hizmetlerimizi inceleyin</a>` })}
 <div class="wrap"><div class="figs">
  <div class="fig"><b>1.2.2027</b><span>AB'de SKDM sertifika satışı başlıyor</span></div>
  <div class="fig"><b>30.9.2027</b><span>2026 ihracatı için ilk SKDM beyanı</span></div>
  <div class="fig"><b>50.000 t</b><span>TR ETS kapsam eşiği (CO₂e/yıl)</span></div>
- <div class="fig"><b>Ücretsiz</b><span>Uzman incelemeli ön başvuru</span></div>
+ <div class="fig"><b>Ücretsiz</b><span>Uzman incelemeli destek sorgulama</span></div>
 </div></div>
 
 <section class="band"><div class="wrap">
@@ -65,15 +65,15 @@ export function buildPages(H, posts) {
 </div></section>
 
 <section class="band tint"><div class="wrap">
- <p class="kicker">Ön başvuru nasıl işler?</p>
+ <p class="kicker">Destek sorgulama nasıl işler?</p>
  <h2>Dört adımda size özel destek raporu</h2>
  <div class="steps" style="margin-top:36px">
   <div class="step"><b>01</b><h3>Formu doldurun</h3><p>İşletmenizi ve finansman ihtiyacınızı birkaç dakikada anlatın.</p></div>
   <div class="step"><b>02</b><h3>Belgelerinizi yükleyin</h3><p>Vergi levhası, İDR, kapasite raporu gibi belgeleri yükleyin; eksikleri sonra tamamlayabilirsiniz.</p></div>
   <div class="step"><b>03</b><h3>Ön analiz ve uzman incelemesi</h3><p>Belgeleriniz yapay zekâ desteğiyle ön analizden geçer, ardından uzmanımız dosyanızı tek tek inceler.</p></div>
-  <div class="step"><b>04</b><h3>Size özel rapor</h3><p>Başvurabileceğiniz hibe, teşvik ve kredileri, eksiklerinizi ve sonraki adımları e-postayla iletiriz.</p></div>
+  <div class="step"><b>04</b><h3>Size özel rapor</h3><p>Uygun olduğunuz hibe, teşvik ve kredileri, eksiklerinizi ve sonraki adımları e-postayla iletiriz. Başvuruyu ister kendiniz yapın, ister danışmanlıkla bize bırakın.</p></div>
  </div>
- <div class="btns">${apply('Ön başvuruya başla')}</div>
+ <div class="btns">${apply('Ücretsiz sorgulamaya başla')}</div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -137,9 +137,9 @@ ${H.cta()}`,
 <section class="band"><div class="wrap">
  <p class="kicker">KOBİ ve esnaf</p><h2>İşletmeler için</h2>
  <div class="grid3" style="margin-top:28px">
-  ${card('/hibe-tesvik-kredi/', 'gunes-montaj', 'Güneş paneli montajı', 'Ücretsiz ön başvuru', 'Hibe, teşvik ve kredi danışmanlığı', 'Belgelerinizi yükleyin, uygun destekleri ve eksiklerinizi içeren raporu e-postayla alın.')}
+  ${card('/hibe-tesvik-kredi/', 'gunes-montaj', 'Güneş paneli montajı', 'Ücretsiz sorgulama', 'Hibe, teşvik ve kredi danışmanlığı', 'Hangi desteğe uyduğunuzu ücretsiz sorgulayın; isterseniz başvuru dosyanızı biz hazırlayalım.')}
   ${card('/esg-danismanligi/', 'rapor-grafik', 'ESG grafikleri', '5 soruluk kontrol', 'ESG hazırlık kontrolü', 'Bankaların sorduğu temel ESG sorularına ne kadar hazırsınız? Bir dakikada görün.')}
-  ${card(A, 'kobi-atolye', 'Atölyede çalışan usta', 'Hemen başlayın', 'Online başvuru sistemi', 'Başvurunuzu bırakın, ön analiz sonrası uzmanımız sizinle iletişime geçsin.', 'Başvuruya git →')}
+  ${card(A, 'kobi-atolye', 'Atölyede çalışan usta', 'Hemen başlayın', 'Online destek sorgulama', 'İşletmenizi anlatın, ön analiz sonrası uzmanımız size uygun destekleri bildirsin.', 'Sorgulamaya git →')}
  </div>
 </div></section>
 <section class="band tint"><div class="wrap">
@@ -164,18 +164,18 @@ ${H.cta('İlk adım: 1 saatlik ücretsiz ön değerlendirme', 'Mevzuat maruziyet
 
   // ================================================================ HİBE TEŞVİK KREDİ
   const hibeFaq = [
-    ['Yeşil dönüşüm hibesi kimlere veriliyor?', 'Destekler programa göre değişir. KOSGEB\'in yeşil sanayi desteklerinde imalat sektöründeki KOBİ\'ler, TÜBİTAK 1832 çağrısında Ar-Ge yürüten KOBİ ve büyük sanayi kuruluşları, kalkınma ajanslarında ise bölgesel öncelikteki işletmeler öne çıkar. Ön başvurunuzla size uygun olanları belirleriz.'],
+    ['Yeşil dönüşüm hibesi kimlere veriliyor?', 'Destekler programa göre değişir. KOSGEB\'in yeşil sanayi desteklerinde imalat sektöründeki KOBİ\'ler, TÜBİTAK 1832 çağrısında Ar-Ge yürüten KOBİ ve büyük sanayi kuruluşları, kalkınma ajanslarında ise bölgesel öncelikteki işletmeler öne çıkar. Ücretsiz destek sorgulamasıyla size uygun olanları belirleriz.'],
     ['İşletme Değerlendirme Raporu (İDR) nedir, neden isteniyor?', 'İDR, KOSGEB\'e kayıtlı işletmeler için kamu verilerinden üretilen ve işletmenin finansal ve operasyonel durumunu özetleyen rapordur. e-Devlet üzerinden alınabilir ve karekodla doğrulanabilir. Birçok destek başvurusunda işletmenin durumunu hızlıca göstermek için kullanılır.'],
     ['Hibe ile kredi arasındaki fark nedir?', 'Hibe geri ödenmez; ancak genellikle proje bütçesinin bir kısmını karşılar ve harcamalar belgelenmelidir. Faizsiz veya düşük faizli geri ödemeli destekler ve yeşil krediler ise geri ödenir, ama daha uzun vade ve avantajlı koşullar sunar. Çoğu projede ikisini birlikte kullanmak mümkündür.'],
-    ['Başvuru sonrası ne kadar sürede dönüş yapıyorsunuz?', 'Ön başvurunuz ve belgeleriniz önce yapay zekâ desteğiyle ön analizden geçer, ardından uzmanımız dosyanızı inceler. Değerlendirme sonucunu e-postayla iletiriz.'],
+    ['Sorgulama sonrası ne kadar sürede dönüş yapıyorsunuz?', 'Sorgulamanız ve belgeleriniz önce yapay zekâ desteğiyle ön analizden geçer, ardından uzmanımız dosyanızı inceler. Değerlendirme sonucunu e-postayla iletiriz.'],
     ['Belgelerim eksikse başvurabilir miyim?', 'Evet. Eksik belgelerinizi başvuru numaranızla daha sonra yükleyebilirsiniz. Değerlendirme raporumuzda hangi belgelerin eksik olduğunu da belirtiriz.'],
   ];
   pages.push({
     path: '/hibe-tesvik-kredi/', title: 'Yeşil dönüşüm hibe, teşvik ve kredi danışmanlığı', image: 'gunes-montaj', llms: true,
-    description: 'KOBİ ve esnaf için yeşil dönüşüm hibe, teşvik ve kredi danışmanlığı: KOSGEB, TÜBİTAK 1832, kalkınma ajansları, EBRD GEFF ve banka yeşil kredileri. Ücretsiz ön başvuru.',
+    description: 'KOBİ ve esnaf için yeşil dönüşüm hibe, teşvik ve kredi danışmanlığı: KOSGEB, TÜBİTAK 1832, kalkınma ajansları, EBRD GEFF ve banka yeşil kredileri. Hangi desteğe uygun olduğunuzu ücretsiz sorgulayın.',
     crumbs: [['/hizmetler/', 'Hizmetler'], ['/hibe-tesvik-kredi/', 'Hibe, teşvik ve kredi']],
     schema: [H.service('Yeşil dönüşüm hibe, teşvik ve kredi danışmanlığı', 'KOBİ ve esnaf için hibe, teşvik ve yeşil kredi uygunluk analizi ve başvuru dosyası hazırlığı.', '/hibe-tesvik-kredi/', 'Hibe ve teşvik danışmanlığı'), H.faqSchema(hibeFaq)],
-    body: `${H.hero({ img: 'gunes-montaj', alt: 'Çatıya güneş paneli kuran teknisyenler', kicker: 'Esnaf ve KOBİ\'ler için', h1: 'Hangi hibe, teşvik ve krediye uygunsunuz? Biz bulalım.', lead: 'Makine yenileme, enerji verimliliği, çatı güneş enerjisi, temiz üretim veya atık azaltımı. Yatırımınıza uygun desteği bulup dosyanızı başvuruya hazırlıyoruz.', crumbs: [['/hizmetler/', 'Hizmetler'], ['', 'Hibe, teşvik ve kredi']], btns: apply('Ücretsiz ön başvuru yap') })}
+    body: `${H.hero({ img: 'gunes-montaj', alt: 'Çatıya güneş paneli kuran teknisyenler', kicker: 'Esnaf ve KOBİ\'ler için', h1: 'Hangi hibe, teşvik ve krediye uygunsunuz? Biz bulalım.', lead: 'Makine yenileme, enerji verimliliği, çatı güneş enerjisi, temiz üretim veya atık azaltımı. Yatırımınıza uygun desteği bulup dosyanızı başvuruya hazırlıyoruz.', crumbs: [['/hizmetler/', 'Hizmetler'], ['', 'Hibe, teşvik ve kredi']], btns: apply('Hangi desteğe uygunum? Ücretsiz sorgula') })}
 <section class="band"><div class="wrap grid2">
  <div><p class="kicker">Sorun</p><h2>Destek var, ama doğru kapıyı bulmak zor</h2>
  <p class="lead">Her yıl yeşil dönüşüm için milyarlarca liralık destek çağrısı açılıyor. Küçük işletmelerin çoğu bu çağrılardan ya geç haberdar oluyor ya da eksik belge nedeniyle başvuramıyor.</p>
@@ -188,11 +188,11 @@ ${H.cta('İlk adım: 1 saatlik ücretsiz ön değerlendirme', 'Mevzuat maruziyet
  ${sourceCards}
 </div></section>
 <section class="band"><div class="wrap">
- <p class="kicker">Nasıl çalışıyoruz?</p><h2>Ön başvurudan destek kararına</h2>
+ <p class="kicker">Nasıl çalışıyoruz?</p><h2>Ücretsiz sorgulamadan destek kararına</h2>
  <div class="steps" style="margin-top:32px">
-  <div class="step"><b>01</b><h3>Ön başvuru</h3><p>İşletme bilgileriniz, yatırım planınız ve belgeleriniz.</p></div>
+  <div class="step"><b>01</b><h3>Ücretsiz sorgulama</h3><p>İşletme bilgileriniz, yatırım planınız ve belgeleriniz.</p></div>
   <div class="step"><b>02</b><h3>Uygunluk raporu</h3><p>Başvurabileceğiniz programlar, eksikler, tahmini takvim. Ücretsiz.</p></div>
-  <div class="step"><b>03</b><h3>Dosya hazırlığı</h3><p>Proje anlatımı, bütçe, teklif ve teknik belgelerin hazırlanması.</p></div>
+  <div class="step"><b>03</b><h3>Dosya hazırlığı (danışmanlık)</h3><p>Başvuruyu bize bırakırsanız: Proje anlatımı, bütçe, teklif ve teknik belgelerin hazırlanması.</p></div>
   <div class="step"><b>04</b><h3>Başvuru ve takip</h3><p>Kurum ve banka süreçlerinin takibi, ek belge taleplerine yanıt.</p></div>
  </div>
  <div class="note" style="margin-top:36px"><strong>Önemli:</strong> Destek ve kredi kararlarını ilgili kurumlar verir. ecosysgreen hiçbir kamu kurumunu temsil etmez; sonuç garantisi vermez, başvurunuzun en güçlü hâliyle yapılmasını sağlar.</div>
@@ -490,7 +490,7 @@ ${H.cta()}`,
     description: 'ecosysgreen ile iletişime geçin: hibe, teşvik ve kredi başvurusu, SKDM, sera gazı envanteri, ESG ve belediye iklim finansmanı için ücretsiz ön değerlendirme görüşmesi.',
     crumbs: [['/iletisim/', 'İletişim']],
     schema: [{ '@type': 'ContactPage', url: SITE.url + '/iletisim/', about: { '@id': SITE.url + '/#org' } }],
-    body: `${H.hero({ img: 'istanbul', alt: 'İstanbul manzarası', kicker: 'İletişim', h1: 'Ücretsiz ön değerlendirme görüşmesi', lead: 'Formu doldurun, size en kısa sürede dönelim. İşletmeniz için hibe ve kredi başvurusu yapmak istiyorsanız doğrudan online ön başvuru sistemimizi kullanabilirsiniz.', crumbs: [['', 'İletişim']] })}
+    body: `${H.hero({ img: 'istanbul', alt: 'İstanbul manzarası', kicker: 'İletişim', h1: 'Ücretsiz ön değerlendirme görüşmesi', lead: 'Formu doldurun, size en kısa sürede dönelim. İşletmeniz için hibe ve kredi başvurusu yapmak istiyorsanız hangi desteğe uygun olduğunuzu online destek sorgulama sistemimizden ücretsiz öğrenebilirsiniz.', crumbs: [['', 'İletişim']] })}
 <section class="band"><div class="wrap grid2" style="align-items:start">
  <form id="contactForm" class="form" novalidate>
   <h2 style="font-size:28px;margin:0">Bize yazın</h2>
@@ -507,7 +507,7 @@ ${H.cta()}`,
   <p class="msg" id="contactMsg" role="status"></p>
  </form>
  <div>
-  <div class="card" style="margin-bottom:24px"><div class="in"><span class="tag">KOBİ ve esnaf</span><h3>Online ön başvuru</h3><p>Belgelerinizi yükleyin; uygun hibe, teşvik ve kredileri e-postayla bildirelim.</p><div class="btns" style="margin-top:12px">${apply('Başvuruya git')}</div></div></div>
+  <div class="card" style="margin-bottom:24px"><div class="in"><span class="tag">KOBİ ve esnaf</span><h3>Ücretsiz destek sorgulama</h3><p>Hangi hibe, teşvik ve krediye uygun olduğunuzu ücretsiz öğrenin; size e-postayla bildirelim.</p><div class="btns" style="margin-top:12px">${apply('Sorgulamaya git')}</div></div></div>
   ${(SITE.email || SITE.phone || SITE.address) ? `<div class="card"><div class="in"><h3>İletişim bilgileri</h3>${SITE.email ? `<p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>` : ''}${SITE.phone ? `<p><a href="tel:${esc(SITE.phone.replace(/\s/g, ''))}">${esc(SITE.phone)}</a></p>` : ''}${SITE.address ? `<p>${esc(SITE.address)}</p>` : ''}</div></div>` : ''}
   <div class="photo" style="margin-top:24px">${pic('ruzgar', 'Rüzgâr türbinleri')}</div>
  </div>

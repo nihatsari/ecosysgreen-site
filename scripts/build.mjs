@@ -90,7 +90,7 @@ function header(p) {
   return `<a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="site-head"><div class="wrap">${brand}
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
-<nav class="nav" id="nav" aria-label="Ana menü">${links}<a class="btn btn-lime btn-sm" href="${SITE.applyUrl}">Ücretsiz ön başvuru</a></nav>
+<nav class="nav" id="nav" aria-label="Ana menü">${links}<a class="btn btn-lime btn-sm" href="${SITE.applyUrl}">Ücretsiz destek sorgula</a></nav>
 </div></header>`;
 }
 
@@ -104,7 +104,7 @@ function footer(latest) {
   ].filter(Boolean).join('');
   return `<footer class="site-foot"><div class="wrap">
 <div class="cols">
- <div>${brand}<p>Küçük işletmelerden sanayi şirketlerine ve belediyelere kadar yeşil dönüşümü finanse edilebilir projelere çeviriyoruz.</p><a class="btn btn-lime btn-sm" href="${SITE.applyUrl}">Ücretsiz ön başvuru</a></div>
+ <div>${brand}<p>Küçük işletmelerden sanayi şirketlerine ve belediyelere kadar yeşil dönüşümü finanse edilebilir projelere çeviriyoruz.</p><a class="btn btn-lime btn-sm" href="${SITE.applyUrl}">Ücretsiz destek sorgula</a></div>
  <div><h4>Hizmetler</h4><ul>
   <li><a href="/hibe-tesvik-kredi/">Hibe, teşvik ve kredi</a></li>
   <li><a href="/skdm-cbam/">SKDM (CBAM) uyumu</a></li>
@@ -193,8 +193,8 @@ ${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${h1}</h1>${lead ? `<p cla
   faq: (items, title = 'Sık sorulan sorular') => `<section class="band"><div class="wrap narrow"><h2>${title}</h2><div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div></div></section>`,
   faqSchema: items => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }),
   service: (name, description, url, type) => ({ '@type': 'Service', name, description, serviceType: type || name, url: abs(url), provider: { '@id': SITE.url + '/#org' }, areaServed: { '@type': 'Country', name: 'Türkiye' } }),
-  cta: (h = 'Nereden başlayacağınızı birlikte netleştirelim', p = 'Ücretsiz ön başvurunuzu bırakın; uzmanımız işletmenize uygun hibe, teşvik ve kredi seçeneklerini değerlendirip size dönsün.') =>
-    `<section class="band dark"><div class="wrap cta"><div><h2>${h}</h2><p class="lead">${p}</p></div><div class="btns" style="margin:0"><a class="btn btn-lime" href="${SITE.applyUrl}">Ücretsiz ön başvuru</a><a class="btn btn-line" href="/iletisim/">Görüşme talep et</a></div></div></section>`,
+  cta: (h = 'Nereden başlayacağınızı birlikte netleştirelim', p = 'İşletmenize hangi hibe, teşvik ve kredinin uyduğunu ücretsiz sorgulayın. Başvuruyu kendiniz yapabilir ya da danışmanlık alıp bize bırakabilirsiniz.') =>
+    `<section class="band dark"><div class="wrap cta"><div><h2>${h}</h2><p class="lead">${p}</p></div><div class="btns" style="margin:0"><a class="btn btn-lime" href="${SITE.applyUrl}">Ücretsiz destek sorgula</a><a class="btn btn-line" href="/iletisim/">Görüşme talep et</a></div></div></section>`,
   postCard: x => `<a class="card" href="/blog/${x.slug}/">${pic(x.image, x.imageAlt || x.title, { sizes: '(max-width: 700px) 100vw, 33vw' })}<div class="in"><span class="tag soft">${esc(x.category)}</span><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><span class="small">${trDate(x.date)}</span></div></a>`,
 };
 
@@ -258,10 +258,10 @@ ${heads.length > 2 ? `<nav class="toc" aria-label="İçindekiler"><strong>Bu yaz
 <article class="prose">${body}
 ${x.faq.length ? `<h2 id="sss">Sık sorulan sorular</h2><div class="faq">${x.faq.map(q => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('')}</div>` : ''}
 ${x.sources.length ? `<h2 id="kaynaklar">Kaynaklar</h2><ol class="sources">${x.sources.map(s => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.title || s.url)}</a></li>`).join('')}</ol>` : ''}
-<p class="note">${x.ai ? 'Bu yazı yapay zekâ desteğiyle, yukarıdaki kaynaklar taranarak hazırlanmıştır. ' : ''}Bilgiler yayın tarihi itibarıyla derlenmiştir; çağrı tarihleri ve koşullar değişebilir. Başvuru öncesinde ilgili kurumun güncel duyurusunu kontrol edin veya <a href="${SITE.applyUrl}">ücretsiz ön başvuru</a> yapın.</p>
+<p class="note">${x.ai ? 'Bu yazı yapay zekâ desteğiyle, yukarıdaki kaynaklar taranarak hazırlanmıştır. ' : ''}Bilgiler yayın tarihi itibarıyla derlenmiştir; çağrı tarihleri ve koşullar değişebilir. Başvuru öncesinde ilgili kurumun güncel duyurusunu kontrol edin veya <a href="${SITE.applyUrl}">hangi desteğe uygun olduğunuzu ücretsiz sorgulayın</a>.</p>
 </article></div></section>
 ${related.length ? `<section class="band tint"><div class="wrap"><h2>İlgili yazılar</h2><div class="grid3">${related.map(H.postCard).join('')}</div></div></section>` : ''}
-${H.cta('Bu yazıdaki desteklerden hangisine uygunsunuz?', 'Birkaç dakikalık ön başvuruyla belgelerinizi yükleyin; uzmanımız size uygun hibe, teşvik ve kredi seçeneklerini değerlendirsin.')}`;
+${H.cta('Bu yazıdaki desteklerden hangisine uygunsunuz?', 'Birkaç dakikalık ücretsiz sorgulamayla işletmenizi anlatın; uzmanımız size uyan hibe, teşvik ve kredileri e-postayla bildirsin.')}`;
   const schema = [{
     '@type': 'BlogPosting', headline: x.title, description: x.description, datePublished: x.date, dateModified: x.updated || x.date,
     inLanguage: 'tr-TR', mainEntityOfPage: abs(`/blog/${x.slug}/`), image: ogUrl(x.image), keywords: x.keywords.join(', '),
@@ -339,7 +339,7 @@ Sitemap: ${SITE.url}/sitemap.xml
 > ${SITE.description}
 
 ecosysgreen Türkiye'de faaliyet gösteren bir yeşil dönüşüm ve yeşil finansman danışmanlığıdır. İki ana iş kolu vardır:
-1. KOBİ ve esnaf için ücretsiz ön başvuru: işletme belgelerini yükler, yapay zekâ destekli ön analizden sonra uzman, uygun hibe, teşvik ve kredi seçeneklerini (KOSGEB, TÜBİTAK, kalkınma ajansları, EBRD GEFF, banka yeşil kredileri) e-postayla bildirir. Başvuru adresi: ${SITE.applyUrl}
+1. KOBİ ve esnaf için ücretsiz destek sorgulama (başvuru değildir): işletme bilgilerini ve belgelerini yükler, yapay zekâ destekli ön analizden sonra uzman, uygun hibe, teşvik ve kredi seçeneklerini (KOSGEB, TÜBİTAK, kalkınma ajansları, EBRD GEFF, banka yeşil kredileri) e-postayla bildirir. İşletme başvuruyu kendisi yapabilir ya da ücretli danışmanlıkla dosya hazırlığını ve başvuruyu ecosysgreen'e bırakabilir. Sorgulama adresi: ${SITE.applyUrl}
 2. Şirket ve belediyelere danışmanlık: SKDM (CBAM) hazırlığı, sera gazı envanteri (GHG Protokolü, ISO 14064), TR ETS uyumu, ESG skor danışmanlığı, TSRS/TCFD sürdürülebilirlik raporlaması, 12 haftalık Karbon ve Yeşil Finansman Programı, belediyeler için İklim Finansmanına Hızlı Giriş Programı (YİDEP, İller Bankası–Dünya Bankası finansmanı).
 
 Hizmet bölgesi: Türkiye geneli, uzaktan ve yerinde. Dil: Türkçe.
