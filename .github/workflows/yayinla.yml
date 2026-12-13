@@ -37,6 +37,15 @@ jobs:
           fi
       - name: Siteyi derle
         run: node scripts/build.mjs
+      - name: Tasarım önizlemesini ekle (hallmark-tasarim dalı, /onizleme/)
+        run: |
+          if git ls-remote --exit-code --heads origin hallmark-tasarim >/dev/null; then
+            git fetch --depth 1 origin hallmark-tasarim
+            git worktree add /tmp/onizleme FETCH_HEAD
+            cp -r content/posts/. /tmp/onizleme/content/posts/
+            (cd /tmp/onizleme && node scripts/build.mjs)
+            node scripts/onizleme.mjs /tmp/onizleme/_site _site/onizleme
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
