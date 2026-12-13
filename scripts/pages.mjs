@@ -1,6 +1,6 @@
 // Sayfa içerikleri. Her sayfa: { path, title, description, body, schema, image, crumbs, llms }
 export function buildPages(H, posts) {
-  const { pic, esc, SITE } = H;
+  const { pic, esc, SITE, icon } = H;
   const A = SITE.applyUrl;
   const apply = (t = 'Ücretsiz destek sorgula') => `<a class="btn btn-lime" href="${A}">${t}</a>`;
   const talk = (t = 'Görüşme talep et') => `<a class="btn btn-line" href="/iletisim/">${t}</a>`;
@@ -29,6 +29,18 @@ export function buildPages(H, posts) {
   ];
   const sourceCards = `<div class="grid3">${SOURCES.map(([t, h, p]) => `<div class="card"><div class="in"><span class="tag">${t}</span><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>`;
 
+const heroReport = `<div class="hero-card" aria-label="Örnek uygunluk raporu">
+ <div class="hc-head"><img src="/assets/logo-mark.svg" alt="" width="28" height="28"><div><b>Uygunluk raporu</b><small>Örnek · metal işleme KOBİ'si</small></div><span class="hc-badge">Örnek</span></div>
+ <ul class="hc-list">
+  <li><span>KOSGEB Yeşil Sanayi</span><i style="--w:88%"></i><em class="ok">Uygun</em></li>
+  <li><span>EBRD GEFF yeşil kredi</span><i style="--w:76%"></i><em class="ok">Uygun</em></li>
+  <li><span>Kalkınma ajansı çağrısı</span><i style="--w:54%"></i><em class="mid">Çağrı bekleniyor</em></li>
+  <li><span>TÜBİTAK 1832</span><i style="--w:32%"></i><em class="low">Ar-Ge gerekli</em></li>
+ </ul>
+ <div class="hc-foot"><span>Eksik belge: <b>İDR</b></span><span class="hc-ok">${icon('shield')} Uzman incelemeli</span></div>
+</div>`;
+  const marquee = items => `<div class="marquee" aria-label="Takip ettiğimiz destek ve finansman kaynakları"><div class="mq-track">${[...items, ...items].map((t, i) => `<span${i >= items.length ? ' aria-hidden="true"' : ''}>${t}</span>`).join('')}</div></div>`;
+
   const pages = [];
 
   // ================================================================ ANA SAYFA
@@ -45,13 +57,14 @@ export function buildPages(H, posts) {
     body: `${H.hero({ img: 'hero-gunes-fabrika', alt: 'Çatısında güneş panelleri bulunan fabrika', kicker: 'Yeşil dönüşüm ve yeşil finansman danışmanlığı',
       h1: 'Yeşil dönüşümünüzü finanse edilebilir bir projeye çevirelim',
       lead: 'KOBİ ve esnafa hibe, teşvik ve kredi başvurusunda; sanayi şirketlerine ve belediyelere SKDM, karbon ve iklim finansmanı hazırlığında yol gösteriyoruz.',
-      btns: apply('Hangi desteğe uygunum? Ücretsiz sorgula') + `<a class="btn btn-line" href="/hizmetler/">Hizmetlerimizi inceleyin</a>` })}
+      btns: apply('Hangi desteğe uygunum? Ücretsiz sorgula') + `<a class="btn btn-line" href="/hizmetler/">Hizmetlerimizi inceleyin</a>`, aside: heroReport })}
 <div class="wrap"><div class="figs">
  <div class="fig"><b>1.2.2027</b><span>AB'de SKDM sertifika satışı başlıyor</span></div>
  <div class="fig"><b>30.9.2027</b><span>2026 ihracatı için ilk SKDM beyanı</span></div>
  <div class="fig"><b>50.000 t</b><span>TR ETS kapsam eşiği (CO₂e/yıl)</span></div>
  <div class="fig"><b>Ücretsiz</b><span>Uzman incelemeli destek sorgulama</span></div>
 </div></div>
+<div class="wrap src-strip"><p class="small">Takip ettiğimiz destek ve finansman kaynakları</p>${marquee(['KOSGEB', 'TÜBİTAK 1832', 'EBRD GEFF', 'Kalkınma ajansları', 'TSKB', 'Türkiye Kalkınma ve Yatırım Bankası', 'İller Bankası', 'Dünya Bankası programları', 'Ticari bankaların yeşil kredileri', 'Karbon piyasası'])}</div>
 
 <section class="band"><div class="wrap">
  <p class="kicker">Kimlere hizmet veriyoruz</p>
@@ -64,10 +77,24 @@ export function buildPages(H, posts) {
  </div>
 </div></section>
 
+<section class="band"><div class="wrap">
+ <p class="kicker">Sorgulama ücretsiz, karar sizin</p>
+ <h2>Başvuruyu kim yapsın? Siz seçin.</h2>
+ <p class="lead" style="margin-bottom:36px">Hangi hibe, teşvik ve krediye uygun olduğunuzu ücretsiz öğrenirsiniz. Sonrasında başvuruyu kendiniz yapabilir ya da “uğraşmak istemiyorum” deyip dosyayı bize bırakabilirsiniz.</p>
+ <div class="paths">
+  <div class="path"><span class="tag soft">Ücretsiz</span><h3>Kendim başvururum</h3><p>Size uyan destekleri, eksik belgeleri ve başvuru takvimini içeren raporu e-postayla alın, başvuruyu kendiniz yapın.</p>
+   ${ticks(['Uygun hibe, teşvik ve kredi listesi', 'Eksik belge ve hazırlık listesi', 'Güncel çağrı ve son başvuru tarihleri'])}
+   <div class="btns">${apply('Ücretsiz sorgula')}</div></div>
+  <div class="path pro"><span class="tag">Danışmanlık</span><h3>Siz yapın</h3><p>Dosya hazırlığından kurum ve banka takibine kadar tüm süreci uzman ekibimiz üstlenir; siz işinize odaklanırsınız.</p>
+   ${ticks(['Proje anlatımı, bütçe ve teklif hazırlığı', 'Teknik belgeler, enerji ve emisyon hesapları', 'Başvuru, ek belge talepleri ve sonuç takibi'])}
+   <div class="btns"><a class="btn btn-lime" href="/iletisim/">Görüşme talep et</a></div></div>
+ </div>
+</div></section>
+
 <section class="band tint"><div class="wrap">
  <p class="kicker">Destek sorgulama nasıl işler?</p>
  <h2>Dört adımda size özel destek raporu</h2>
- <div class="steps" style="margin-top:36px">
+ <div class="steps flow" style="margin-top:36px">
   <div class="step"><b>01</b><h3>Formu doldurun</h3><p>İşletmenizi ve finansman ihtiyacınızı birkaç dakikada anlatın.</p></div>
   <div class="step"><b>02</b><h3>Belgelerinizi yükleyin</h3><p>Vergi levhası, İDR, kapasite raporu gibi belgeleri yükleyin; eksikleri sonra tamamlayabilirsiniz.</p></div>
   <div class="step"><b>03</b><h3>Ön analiz ve uzman incelemesi</h3><p>Belgeleriniz yapay zekâ desteğiyle ön analizden geçer, ardından uzmanımız dosyanızı tek tek inceler.</p></div>

@@ -72,25 +72,75 @@ export const pic = (name, alt, { eager = false, sizes = '(max-width: 800px) 100v
   `<img src="${imgUrl(name, 1600)}" srcset="${imgUrl(name, 800)} 800w, ${imgUrl(name, 1600)} 1600w" sizes="${sizes}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''} width="1600" height="1067" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 
 // ---------------------------------------------------------------- ortak parçalar
-export const NAV = [
-  ['/hizmetler/', 'Hizmetler'],
-  ['/hibe-tesvik-kredi/', 'Hibe ve Kredi'],
-  ['/skdm-cbam/', 'SKDM / CBAM'],
-  ['/belediyeler/', 'Belediyeler'],
-  ['/blog/', 'Blog'],
-  ['/hakkimizda/', 'Hakkımızda'],
-  ['/iletisim/', 'İletişim'],
+const I = { // 24px çizgi ikonlar
+  coin: '<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-1-1.7-1.5-2.8-1.5-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.5 5.8 4.4 0 1.2-1.3 2.1-3 2.1-1.2 0-2.3-.6-2.9-1.5M12 6v1.7M12 16.3V18"/>',
+  check: '<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="m8 12 2.5 2.5L16 9"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  ship: '<path d="M3 15.5h18l-2.2 4.5H5.2zM6 15.5V9h12v6.5M9.5 9V5.5h5V9"/>',
+  factory: '<path d="M3 20.5V10l5 3V10l5 3V5.5h3l1 15M3 20.5h18"/><path d="M17 20.5V8.5h3.5v12"/>',
+  leaf: '<path d="M5 19c0-8 5-13.5 15-14-.5 10-6 15-14 15"/><path d="M5 19c3-4 6-6.5 10-9"/>',
+  report: '<path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8.5h5M9 17v-3M12 17v-5M15 17v-2"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  city: '<path d="M3 20.5h18M5 20.5V9l5-3v14.5M10 20.5V4h6v16.5M16 10h3v10.5"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5v.5"/>',
+  book: '<path d="M4 5.5c2.5-1 5.5-1 8 .8 2.5-1.8 5.5-1.8 8-.8v14c-2.5-1-5.5-1-8 .8-2.5-1.8-5.5-1.8-8-.8z"/><path d="M12 6.3v14"/>',
+  help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.4"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+  shield: '<path d="M12 3.5 19 6v5.5c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+export const icon = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+// Menü: [etiket, href] veya [etiket, href, { mega | list }]
+export const MENU = [
+  ['Hizmetler', '/hizmetler/', { mega: [
+    ['Esnaf ve KOBİ', [
+      ['/hibe-tesvik-kredi/', 'coin', 'Hibe, teşvik ve kredi', 'Size uyan destekleri bulur, dosyanızı hazırlarız'],
+      ['/esg-danismanligi/#kontrol', 'check', 'ESG hazırlık kontrolü', '5 soruda bankaya hazırlığınızı görün'],
+    ]],
+    ['Sanayi ve ihracatçılar', [
+      ['/skdm-cbam/', 'ship', 'SKDM (CBAM) uyumu', 'Ürün bazında gömülü emisyon ve beyan'],
+      ['/sera-gazi-envanteri/', 'factory', 'Sera gazı envanteri', 'GHG Protokolü, ISO 14064, TR ETS'],
+      ['/esg-danismanligi/', 'leaf', 'ESG skor danışmanlığı', 'Banka ve alıcı sorularına hazırlık'],
+      ['/surdurulebilirlik-raporlamasi/', 'report', 'TSRS ve TCFD raporlama', 'İklim riski ve sürdürülebilirlik raporu'],
+      ['/yesil-finansman-programi/', 'cal', '12 haftalık program', 'Karbon ve yeşil finansman eğitimi'],
+    ]],
+    ['Kamu', [
+      ['/belediyeler/', 'city', 'Belediyeler', 'İklim finansmanına hızlı giriş programı'],
+    ]],
+  ] }],
+  ['Hibe ve Kredi', '/hibe-tesvik-kredi/'],
+  ['SKDM', '/skdm-cbam/'],
+  ['Kurumsal', '/hakkimizda/', { list: [
+    ['/hakkimizda/', 'info', 'Hakkımızda', 'Biz kimiz, nasıl çalışırız'],
+    ['/sss/', 'help', 'Sık sorulan sorular', 'Destek, süreç ve ücretler'],
+    ['/kvkk/', 'shield', 'KVKK aydınlatma metni', 'Kişisel verilerin korunması'],
+    ['/iletisim/', 'mail', 'İletişim', 'Görüşme talep edin'],
+  ] }],
+  ['Blog', '/blog/'],
 ];
 
-const brand = `<a class="brand" href="/" aria-label="ecosysgreen ana sayfa"><img src="/assets/logo-mark.svg" alt="" width="38" height="38"><span>ecosys<b>green</b></span></a>`;
+const brand = (light = false) => `<a class="brand" href="/" aria-label="ecosysgreen ana sayfa"><img src="/assets/logo-dikey${light ? '-beyaz' : ''}.svg" alt="ecosysgreen" width="138" height="50"></a>`;
+
+const grp = ([g, l]) => `<div class="grp"><p class="dd-h">${g}</p><div class="wl">${l.map(ddItem).join('')}</div></div>`;
+const ddItem = ([href, ic, t, d]) => `<a class="dd-item" href="${href}">${icon(ic)}<span><b>${t}</b><small>${d}</small></span></a>`;
 
 function header(p) {
-  const links = NAV.map(([href, label]) =>
-    `<a href="${href}"${p.startsWith(href) ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+  const cur = href => p === href || (href !== '/' && p.startsWith(href));
+  const items = MENU.map(([label, href, sub], i) => {
+    const on = cur(href) || (sub?.mega && sub.mega.some(([, l]) => l.some(([h]) => cur(h.split('#')[0]))));
+    if (!sub) return `<li><a class="nav-link" href="${href}"${on ? ' aria-current="page"' : ''}>${label}</a></li>`;
+    const panel = sub.mega
+      ? `<div class="dd mega" id="dd${i}"><div class="mega-cols">${(g => `<div>${[g[0], g[2]].map(grp).join('')}</div><div class="wide">${grp(g[1])}</div>`)(sub.mega)}</div>
+<a class="mega-promo" href="${SITE.applyUrl}"><span class="tag">Ücretsiz</span><b>Hangi hibe ve krediye uygunsunuz?</b><small>İşletmenizi birkaç dakikada anlatın, uzmanımız size uyan destekleri e-postayla bildirsin.</small><span class="go">Ücretsiz sorgula ${icon('arrow')}</span></a></div>`
+      : `<div class="dd" id="dd${i}">${sub.list.map(ddItem).join('')}</div>`;
+    return `<li class="has-dd${sub.mega ? ' mega-li' : ''}"><a class="nav-link" href="${href}"${on ? ' aria-current="page"' : ''}>${label}</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd${i}" aria-label="${label} alt menüsü"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>${panel}</li>`;
+  }).join('');
   return `<a class="skip" href="#icerik">İçeriğe geç</a>
-<header class="site-head"><div class="wrap">${brand}
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
-<nav class="nav" id="nav" aria-label="Ana menü">${links}<a class="btn btn-lime btn-sm" href="${SITE.applyUrl}">Ücretsiz destek sorgula</a></nav>
+<div class="topbar"><div class="wrap"><span>${icon('leaf')} Yeşil dönüşüm ve yeşil finansman danışmanlığı · Türkiye geneli</span><span class="tb-links"><a href="/blog/">Bilgi merkezi</a><a href="/sss/">SSS</a><a href="/iletisim/">İletişim</a></span></div></div>
+<header class="site-head"><div class="wrap">${brand()}
+<nav class="nav" id="nav" aria-label="Ana menü"><ul>${items}</ul><a class="btn btn-lime btn-sm nav-cta" href="${SITE.applyUrl}">Ücretsiz destek sorgula</a></nav>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
 </div></header>`;
 }
 
@@ -104,7 +154,7 @@ function footer(latest) {
   ].filter(Boolean).join('');
   return `<footer class="site-foot"><div class="wrap">
 <div class="cols">
- <div>${brand}<p>Küçük işletmelerden sanayi şirketlerine ve belediyelere kadar yeşil dönüşümü finanse edilebilir projelere çeviriyoruz.</p><a class="btn btn-lime btn-sm" href="${SITE.applyUrl}">Ücretsiz destek sorgula</a></div>
+ <div>${brand(true)}<p>Küçük işletmelerden sanayi şirketlerine ve belediyelere kadar yeşil dönüşümü finanse edilebilir projelere çeviriyoruz.</p><a class="btn btn-lime btn-sm" href="${SITE.applyUrl}">Ücretsiz destek sorgula</a></div>
  <div><h4>Hizmetler</h4><ul>
   <li><a href="/hibe-tesvik-kredi/">Hibe, teşvik ve kredi</a></li>
   <li><a href="/skdm-cbam/">SKDM (CBAM) uyumu</a></li>
@@ -155,7 +205,7 @@ function layout({ path: p, title, description, body, schema = [], image, type = 
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${abs(p)}">
 ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
-<meta name="theme-color" content="#16352d">
+<meta name="theme-color" content="#16263d">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="ecosysgreen">
 <meta property="og:locale" content="tr_TR">
@@ -169,8 +219,9 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="ecosysgreen blog" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=${BUILD_DATE}">
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
@@ -186,15 +237,15 @@ ${footer(latest)}
 
 // Bileşenler (pages.mjs kullanır)
 export const H = {
-  esc, pic, imgUrl, trDate, SITE,
-  hero: ({ img, alt, kicker, h1, lead, btns = '', crumbs }) => `<section class="hero${crumbs ? ' sub' : ''}">${pic(img, alt, { eager: true, sizes: '100vw' })}<div class="wrap">
+  esc, pic, imgUrl, trDate, SITE, icon,
+  hero: ({ img, alt, kicker, h1, lead, btns = '', crumbs, aside = '' }) => `<section class="hero${crumbs ? ' sub' : ''}${aside ? ' has-aside' : ''}">${pic(img, alt, { eager: true, sizes: '100vw' })}<svg class="hero-leaf" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112V52C8 27.7 27.7 8 52 8h60v60c0 24.3-19.7 44-44 44z"/></svg><div class="wrap"><div class="hero-txt">
 ${crumbs ? `<nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> / ${crumbs.map(([u, n], i) => i === crumbs.length - 1 ? esc(n) : `<a href="${u}">${esc(n)}</a>`).join(' / ')}</nav>` : ''}
-${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${h1}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}${btns ? `<div class="btns">${btns}</div>` : ''}</div></section>`,
+${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${h1}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}${btns ? `<div class="btns">${btns}</div>` : ''}</div>${aside}</div></section>`,
   faq: (items, title = 'Sık sorulan sorular') => `<section class="band"><div class="wrap narrow"><h2>${title}</h2><div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div></div></section>`,
   faqSchema: items => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }),
   service: (name, description, url, type) => ({ '@type': 'Service', name, description, serviceType: type || name, url: abs(url), provider: { '@id': SITE.url + '/#org' }, areaServed: { '@type': 'Country', name: 'Türkiye' } }),
   cta: (h = 'Nereden başlayacağınızı birlikte netleştirelim', p = 'İşletmenize hangi hibe, teşvik ve kredinin uyduğunu ücretsiz sorgulayın. Başvuruyu kendiniz yapabilir ya da danışmanlık alıp bize bırakabilirsiniz.') =>
-    `<section class="band dark"><div class="wrap cta"><div><h2>${h}</h2><p class="lead">${p}</p></div><div class="btns" style="margin:0"><a class="btn btn-lime" href="${SITE.applyUrl}">Ücretsiz destek sorgula</a><a class="btn btn-line" href="/iletisim/">Görüşme talep et</a></div></div></section>`,
+    `<section class="band dark cta-band"><svg class="cta-leaf" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112V52C8 27.7 27.7 8 52 8h60v60c0 24.3-19.7 44-44 44z"/></svg><div class="wrap cta"><div><h2>${h}</h2><p class="lead">${p}</p></div><div class="btns" style="margin:0"><a class="btn btn-lime" href="${SITE.applyUrl}">Ücretsiz destek sorgula</a><a class="btn btn-line" href="/iletisim/">Görüşme talep et</a></div></div></section>`,
   postCard: x => `<a class="card" href="/blog/${x.slug}/">${pic(x.image, x.imageAlt || x.title, { sizes: '(max-width: 700px) 100vw, 33vw' })}<div class="in"><span class="tag soft">${esc(x.category)}</span><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><span class="small">${trDate(x.date)}</span></div></a>`,
 };
 
