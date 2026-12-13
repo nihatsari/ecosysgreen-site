@@ -6,7 +6,7 @@
   // Menü: mobil panel + açılır alt menüler
   const head = document.querySelector('.site-head'), btn = document.querySelector('.menu-btn'), nav = $('nav');
   const desk = matchMedia('(min-width: 1181px)');
-  const setHeadH = () => document.documentElement.style.setProperty('--head-h', (head ? head.getBoundingClientRect().bottom : 82) + 'px');
+  const setHeadH = () => document.documentElement.style.setProperty('--head-top', (head ? head.getBoundingClientRect().bottom : 82) + 'px');
   const closeAll = except => document.querySelectorAll('.has-dd.open').forEach(li => { if (li !== except) { li.classList.remove('open'); li.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); } });
   const toggle = (li, open) => { if (open) closeAll(li); li.classList.toggle('open', open); li.querySelector('.dd-btn').setAttribute('aria-expanded', String(open)); };
   document.querySelectorAll('.has-dd').forEach(li => {
@@ -56,16 +56,16 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  // Kaydırırken beliren bölümler
-  if ('IntersectionObserver' in window) {
-    const groups = ['.grid3', '.figs', '.paths', '.split', '.faq', '.mega-cols'];
-    const sel = ['.band h2', '.band .lead', '.band .kicker', '.photo', '.tbl', '.check', '.form', '.cta', '.src-strip', '.prose > *', '.toc', '.note', '.btns'];
-    const mark = (el, d) => { if (el.closest('.hero') || el.closest('.site-head') || el.classList.contains('rv')) return; el.classList.add('rv'); if (d) el.style.setProperty('--d', d + 's'); };
-    groups.forEach(g => document.querySelectorAll(g).forEach(box => [...box.children].forEach((c, i) => mark(c, Math.min(i, 6) * .08))));
+  // Kaydırırken beliren bölümler (tek bir görünme hareketi; betik yoksa her şey görünür)
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const groups = ['.grid3', '.aud-grid', '.paths', '.figs', '.svc', '.index', '.faq'];
+    const sel = ['.band .head', '.band h2', '.band .lead', '.photo', '.tbl', '.check', '.form', '.cta > *', '.prose > *', '.toc', '.note', '.band .btns', '.ticks'];
+    const mark = (el, d) => { if (el.closest('.hero, .ledge, .site-head, .rv')) return; el.classList.add('rv'); if (d) el.style.setProperty('--d', d + 's'); };
+    groups.forEach(g => document.querySelectorAll(g).forEach(box => [...box.children].forEach((c, i) => mark(c, Math.min(i, 6) * .07))));
     document.querySelectorAll(sel.join(',')).forEach(el => mark(el));
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-    document.querySelectorAll('.rv, .step, .tl').forEach(el => io.observe(el));
-  } else document.querySelectorAll('.step, .tl').forEach(el => el.classList.add('in-view'));
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .05 });
+    document.querySelectorAll('.rv, .band, .step, .tl').forEach(el => io.observe(el));
+  } else document.querySelectorAll('.rv, .band, .step, .tl').forEach(el => el.classList.add('in-view'));
 
   const post = data => fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
 
