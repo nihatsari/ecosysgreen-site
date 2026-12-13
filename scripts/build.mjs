@@ -132,14 +132,13 @@ function header(p) {
     if (!sub) return `<li><a class="nav-link" href="${href}"${on ? ' aria-current="page"' : ''}>${label}</a></li>`;
     const panel = sub.mega
       ? `<div class="dd mega" id="dd${i}"><div class="mega-cols">${(g => `<div>${[g[0], g[2]].map(grp).join('')}</div><div class="wide">${grp(g[1])}</div>`)(sub.mega)}</div>
-<a class="mega-promo" href="${SITE.applyUrl}"><span class="tag">Ücretsiz</span><b>Hangi hibe ve krediye uygunsunuz?</b><small>İşletmenizi birkaç dakikada anlatın, uzmanımız size uyan destekleri e-postayla bildirsin.</small><span class="go">Ücretsiz sorgula ${icon('arrow')}</span></a></div>`
+<a class="mega-promo ticks-box" href="${SITE.applyUrl}"><span class="label">Ücretsiz</span><b>Hangi hibe ve krediye uygunsunuz?</b><small>İşletmenizi birkaç dakikada anlatın, uzmanımız size uyan destekleri e-postayla bildirsin.</small><span class="btn btn-lime btn-sm">Ücretsiz sorgula</span></a></div>`
       : `<div class="dd" id="dd${i}">${sub.list.map(ddItem).join('')}</div>`;
     return `<li class="has-dd${sub.mega ? ' mega-li' : ''}"><a class="nav-link" href="${href}"${on ? ' aria-current="page"' : ''}>${label}</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd${i}" aria-label="${label} alt menüsü"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>${panel}</li>`;
   }).join('');
   return `<a class="skip" href="#icerik">İçeriğe geç</a>
-<div class="topbar"><div class="wrap"><span>${icon('leaf')} Yeşil dönüşüm ve yeşil finansman danışmanlığı · Türkiye geneli</span><span class="tb-links"><a href="/blog/">Bilgi merkezi</a><a href="/sss/">SSS</a><a href="/iletisim/">İletişim</a></span></div></div>
-<header class="site-head"><div class="wrap">${brand()}
-<nav class="nav" id="nav" aria-label="Ana menü"><ul>${items}</ul><a class="btn btn-lime btn-sm nav-cta" href="${SITE.applyUrl}">Ücretsiz destek sorgula</a></nav>
+<header class="site-head"><div class="wrap">${brand(true)}
+<nav class="nav" id="nav" aria-label="Ana menü"><ul>${items}</ul><a class="btn btn-lime btn-sm nav-cta" href="${SITE.applyUrl}">Ücretsiz sorgula</a></nav>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
 </div></header>`;
 }
@@ -155,7 +154,7 @@ function footer(latest) {
   return `<footer class="site-foot"><div class="wrap">
 <div class="cols">
  <div>${brand(true)}<p>Küçük işletmelerden sanayi şirketlerine ve belediyelere kadar yeşil dönüşümü finanse edilebilir projelere çeviriyoruz.</p><a class="btn btn-lime btn-sm" href="${SITE.applyUrl}">Ücretsiz destek sorgula</a></div>
- <div><h4>Hizmetler</h4><ul>
+ <div><h2 class="foot-h">Hizmetler</h2><ul>
   <li><a href="/hibe-tesvik-kredi/">Hibe, teşvik ve kredi</a></li>
   <li><a href="/skdm-cbam/">SKDM (CBAM) uyumu</a></li>
   <li><a href="/sera-gazi-envanteri/">Sera gazı envanteri</a></li>
@@ -163,11 +162,11 @@ function footer(latest) {
   <li><a href="/surdurulebilirlik-raporlamasi/">TSRS raporlama</a></li>
   <li><a href="/yesil-finansman-programi/">12 haftalık program</a></li>
   <li><a href="/belediyeler/">Belediyeler</a></li></ul></div>
- <div><h4>Son yazılar</h4><ul>${latest.slice(0, 4).map(x => `<li><a href="/blog/${x.slug}/">${esc(x.title)}</a></li>`).join('')}<li><a href="/blog/">Tüm yazılar →</a></li></ul></div>
- <div><h4>İletişim</h4><ul>${contact}<li><a href="/sss/">Sık sorulan sorular</a></li></ul></div>
+ <div><h2 class="foot-h">Son yazılar</h2><ul>${latest.slice(0, 4).map(x => `<li><a href="/blog/${x.slug}/">${esc(x.title)}</a></li>`).join('')}<li><a href="/blog/">Tüm yazılar</a></li></ul></div>
+ <div><h2 class="foot-h">İletişim</h2><ul>${contact}<li><a href="/sss/">Sık sorulan sorular</a></li></ul></div>
 </div>
-<div class="legal"><span>© ${new Date().getFullYear()} ecosysgreen${SITE.legalName ? ' · ' + esc(SITE.legalName) : ''}. Sunulan bilgiler ön değerlendirme niteliğindedir; hibe, teşvik ve kredi kararlarını ilgili kurumlar verir. ecosysgreen hiçbir kamu kurumunu temsil etmez.</span>
-<span><a href="/kvkk/">KVKK aydınlatma metni</a> · <a href="/feed.xml">RSS</a> · Fotoğraflar: <a href="https://unsplash.com" rel="nofollow">Unsplash</a></span></div>
+<div class="legal"><span>© ${new Date().getFullYear()} ecosysgreen${SITE.legalName ? ', ' + esc(SITE.legalName) : ''}. Sunulan bilgiler ön değerlendirme niteliğindedir; hibe, teşvik ve kredi kararlarını ilgili kurumlar verir. ecosysgreen hiçbir kamu kurumunu temsil etmez.</span>
+<span class="legal-links"><a href="/kvkk/">KVKK aydınlatma metni</a><a href="/feed.xml">RSS</a><span>Fotoğraflar: <a href="https://unsplash.com" rel="nofollow">Unsplash</a></span></span></div>
 </div></footer>`;
 }
 
@@ -205,7 +204,7 @@ function layout({ path: p, title, description, body, schema = [], image, type = 
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${abs(p)}">
 ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
-<meta name="theme-color" content="#16263d">
+<meta name="theme-color" content="#13203a">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="ecosysgreen">
 <meta property="og:locale" content="tr_TR">
@@ -219,7 +218,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : '<meta name="robots" cont
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="ecosysgreen blog" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=${BUILD_DATE}">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>
@@ -238,15 +237,16 @@ ${footer(latest)}
 // Bileşenler (pages.mjs kullanır)
 export const H = {
   esc, pic, imgUrl, trDate, SITE, icon,
-  hero: ({ img, alt, kicker, h1, lead, btns = '', crumbs, aside = '' }) => `<section class="hero${crumbs ? ' sub' : ''}${aside ? ' has-aside' : ''}">${pic(img, alt, { eager: true, sizes: '100vw' })}<svg class="hero-leaf" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112V52C8 27.7 27.7 8 52 8h60v60c0 24.3-19.7 44-44 44z"/></svg><div class="wrap"><div class="hero-txt">
-${crumbs ? `<nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a> / ${crumbs.map(([u, n], i) => i === crumbs.length - 1 ? esc(n) : `<a href="${u}">${esc(n)}</a>`).join(' / ')}</nav>` : ''}
-${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h1>${h1}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}${btns ? `<div class="btns">${btns}</div>` : ''}</div>${aside}</div></section>`,
-  faq: (items, title = 'Sık sorulan sorular') => `<section class="band"><div class="wrap narrow"><h2>${title}</h2><div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div></div></section>`,
+  hero: ({ img, alt, kicker, h1, lead, btns = '', crumbs, aside = '' }) => `<section class="hero sub"><div class="wrap hero-grid"><div class="hero-txt">
+${crumbs ? `<nav class="crumbs" aria-label="Konum"><a href="/">Ana sayfa</a><span aria-hidden="true">/</span>${crumbs.map(([u, n], i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${u}">${esc(n)}</a><span aria-hidden="true">/</span>`).join('')}</nav>` : ''}
+<h1>${h1}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}${btns ? `<div class="btns">${btns}</div>` : ''}</div>
+<figure class="hero-pic photo">${pic(img, alt, { eager: true, sizes: '(max-width: 960px) 100vw, 40vw' })}</figure></div></section>`,
+  faq: (items, title = 'Sık sorulan sorular') => `<section class="band"><div class="wrap side"><div class="head"><h2>${title}</h2></div><div class="faq">${items.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('')}</div></div></section>`,
   faqSchema: items => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) }),
   service: (name, description, url, type) => ({ '@type': 'Service', name, description, serviceType: type || name, url: abs(url), provider: { '@id': SITE.url + '/#org' }, areaServed: { '@type': 'Country', name: 'Türkiye' } }),
   cta: (h = 'Nereden başlayacağınızı birlikte netleştirelim', p = 'İşletmenize hangi hibe, teşvik ve kredinin uyduğunu ücretsiz sorgulayın. Başvuruyu kendiniz yapabilir ya da danışmanlık alıp bize bırakabilirsiniz.') =>
-    `<section class="band dark cta-band"><svg class="cta-leaf" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 112V52C8 27.7 27.7 8 52 8h60v60c0 24.3-19.7 44-44 44z"/></svg><div class="wrap cta"><div><h2>${h}</h2><p class="lead">${p}</p></div><div class="btns" style="margin:0"><a class="btn btn-lime" href="${SITE.applyUrl}">Ücretsiz destek sorgula</a><a class="btn btn-line" href="/iletisim/">Görüşme talep et</a></div></div></section>`,
-  postCard: x => `<a class="card" href="/blog/${x.slug}/">${pic(x.image, x.imageAlt || x.title, { sizes: '(max-width: 700px) 100vw, 33vw' })}<div class="in"><span class="tag soft">${esc(x.category)}</span><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><span class="small">${trDate(x.date)}</span></div></a>`,
+    `<section class="band close"><div class="wrap cta"><h2>${h}</h2><div><p class="lead">${p}</p><div class="btns"><a class="btn btn-lime" href="${SITE.applyUrl}">Ücretsiz sorgula</a><a class="btn btn-line" href="/iletisim/">Görüşme talep edin</a></div></div></div></section>`,
+  postCard: x => `<a class="card" href="/blog/${x.slug}/">${pic(x.image, x.imageAlt || x.title, { sizes: '(max-width: 700px) 100vw, 33vw' })}<div class="in"><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p><span class="small">${esc(x.category)}, ${trDate(x.date)}</span></div></a>`,
 };
 
 // ---------------------------------------------------------------- blog
@@ -303,7 +303,7 @@ function postPage(x, all) {
   const mins = Math.max(2, Math.round(words / 200));
   const related = all.filter(y => y.slug !== x.slug).sort((a, b) => (b.category === x.category) - (a.category === x.category)).slice(0, 3);
   const html = `${H.hero({ img: x.image, alt: x.imageAlt || x.title, h1: esc(x.title), lead: esc(x.description), crumbs: [['/blog/', 'Blog'], ['', x.title]] })
-    .replace('</h1>', `</h1><div class="meta"><span>${esc(x.category)}</span><span>${trDate(x.date)}${x.updated && x.updated !== x.date ? ' · güncellendi ' + trDate(x.updated) : ''}</span><span>${mins} dk okuma</span></div>`)}
+    .replace('</h1>', `</h1><div class="meta"><span>${esc(x.category)}</span><span>${trDate(x.date)}${x.updated && x.updated !== x.date ? ', güncellendi ' + trDate(x.updated) : ''}</span><span>${mins} dk okuma</span></div>`)}
 <section class="band"><div class="wrap narrow">
 ${heads.length > 2 ? `<nav class="toc" aria-label="İçindekiler"><strong>Bu yazıda</strong><ol>${heads.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>` : ''}
 <article class="prose">${body}
@@ -326,9 +326,9 @@ ${H.cta('Bu yazıdaki desteklerden hangisine uygunsunuz?', 'Birkaç dakikalık �
 
 function blogIndex(posts) {
   const cats = [...new Set(posts.map(p => p.category))];
-  const body = `${H.hero({ img: 'gunes-tarla', alt: 'Güneş paneli tarlası', kicker: 'Blog', h1: 'Yeşil dönüşüm, hibe ve yeşil finansman rehberi', lead: 'KOSGEB ve TÜBİTAK çağrılarından SKDM (CBAM) yükümlülüklerine, karbon piyasasından belediye iklim finansmanına kadar güncel ve anlaşılır yazılar.', crumbs: [['', 'Blog']] })}
+  const body = `${H.hero({ img: 'gunes-tarla', alt: 'Güneş paneli tarlası', h1: 'Yeşil dönüşüm, hibe ve yeşil finansman rehberi', lead: 'KOSGEB ve TÜBİTAK çağrılarından SKDM (CBAM) yükümlülüklerine, karbon piyasasından belediye iklim finansmanına kadar güncel ve anlaşılır yazılar.', crumbs: [['', 'Blog']] })}
 <section class="band"><div class="wrap">
-${cats.length > 1 ? `<p class="small" style="margin-bottom:24px">Konular: ${cats.map(c => `<span class="tag soft">${esc(c)}</span>`).join(' ')}</p>` : ''}
+${cats.length > 1 ? `<p class="small" style="margin-bottom:24px">Konular: ${cats.map(c => `<span class="label">${esc(c)}</span>`).join(' ')}</p>` : ''}
 <div class="grid3">${posts.map(H.postCard).join('')}</div>
 ${posts.length ? '' : '<p>Yazılar yakında burada.</p>'}
 </div></section>
